@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>ivypdf-mcp</ToolCommandName>
+    <PackageId>IvyPdf.Mcp</PackageId>
+    <Version>1.71.0-preview.1</Version>
+    <Authors>IvyTools</Authors>
+    <Description>Local PDF inspection for MCP clients: text, search, layout, tables and source images.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
+    <PublishTrimmed>false</PublishTrimmed>
+    <PublishAot>false</PublishAot>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol" Version="2.4.1" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
+    <None Include="../README.md" Pack="true" PackagePath="/README.md" />
+    <None Include="../LICENSE.txt" Pack="true" PackagePath="/LICENSE.txt" />
+    <InternalsVisibleTo Include="IvyPdf.Mcp.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="IvyPdf.Layout" Version="1.71.0" />
+    <PackageReference Include="PdfPig.Rendering.Skia" Version="0.1.16.8" />
+  </ItemGroup>
+  <Target Name="ExcludeNativeDebugSymbols" AfterTargets="ComputeFilesToPublish">
+    <ItemGroup><ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(ResolvedFileToPublish.Extension)' == '.pdb'" /></ItemGroup>
+  </Target>
+</Project>
